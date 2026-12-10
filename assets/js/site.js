@@ -32,6 +32,7 @@ function initMobileNav() {
   const setOpen = (open) => {
     toggle.setAttribute('aria-expanded', String(open));
     drawer.classList.toggle('is-open', open);
+    document.body.classList.toggle('nav-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
   };
 
@@ -132,7 +133,7 @@ function initLightbox() {
   modal.innerHTML = `
     <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
     <div class="lightbox-inner">
-      <img src="" alt="" />
+      <img alt="" />
       <p class="lightbox-caption"></p>
     </div>
   `;

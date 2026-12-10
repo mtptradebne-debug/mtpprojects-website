@@ -177,6 +177,14 @@ p {
   color: #ffffff;
 }
 
+body.nav-open .site-header--overlay .nav-toggle {
+  color: var(--ink-primary);
+}
+
+body.nav-open .site-header--overlay .brand-logo img {
+  filter: brightness(0);
+}
+
 .nav-toggle span {
   display: block;
   width: 24px;

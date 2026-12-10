@@ -26,7 +26,7 @@ Keep existing ForwardEmail `MX` and `TXT` records intact. Replace Squarespace `A
 | `A` | `@` | `185.199.109.153` |
 | `A` | `@` | `185.199.110.153` |
 | `A` | `@` | `185.199.111.153` |
-| `CNAME` | `www` | `<your-github-username>.github.io` |
+| `CNAME` | `www` | `mtptradebne-debug.github.io` |
 | `MX` | `@` | `mx1.forwardemail.net` (Priority 10 — **KEEP**) |
 | `MX` | `@` | `mx2.forwardemail.net` (Priority 20 — **KEEP**) |
 | `TXT` | `@` | `forward-email=mtptradebne@gmail.com` (**KEEP**) |

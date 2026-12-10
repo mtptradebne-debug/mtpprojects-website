@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — MTP Projects Brisbane</title>
+  <meta name="description" content="Contact MTP Projects for commercial fit-out and residential renovation quotes across Brisbane, the Gold Coast and the Sunshine Coast." />
+  <link rel="canonical" href="https://www.mtpprojects.com.au/contact/" />
+  <link rel="icon" href="/favicon.ico" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MTP Projects" />
+  <meta property="og:title" content="Contact — MTP Projects Brisbane" />
+  <meta property="og:description" content="Complete the enquiry form or email contact@mtpprojects.com.au to discuss your commercial fit-out or residential renovation." />
+  <meta property="og:url" content="https://www.mtpprojects.com.au/contact/" />
+  <meta property="og:image" content="https://www.mtpprojects.com.au/assets/images/og-cover.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Ubuntu:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="/" aria-label="MTP Projects Home">
+        <img src="/assets/images/logo-black.png" alt="MTP Projects" width="144" height="55" />
+      </a>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/services/">Services</a>
+        <a href="/projects/">Projects</a>
+        <a href="/contact/" aria-current="page">Contact</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav-mobile" aria-label="Mobile navigation" data-nav-mobile>
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+    <a href="/services/">Services</a>
+    <a href="/projects/">Projects</a>
+    <a href="/contact/" aria-current="page">Contact</a>
+  </nav>
+
+  <main>
+    <section class="section section--stone">
+      <div class="container contact-split">
+        <div>
+          <div class="contact-split__intro">
+            <h1>Ready to tackle your next project?</h1>
+            <p>Complete the enquiry form below and we’ll get in touch.</p>
+            <p class="contact-direct-email">Or email us directly at <a href="mailto:contact@mtpprojects.com.au">contact@mtpprojects.com.au</a>.</p>
+          </div>
+
+          <form class="quote-form" action="https://formsubmit.co/contact@mtpprojects.com.au" method="POST" enctype="multipart/form-data" data-quote-form>
+            <input type="hidden" name="_subject" value="New Quote Enquiry (Contact Page) — MTP Projects" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_next" value="https://www.mtpprojects.com.au/thank-you/" />
+            <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" />
+
+            <fieldset class="form-fieldset">
+              <legend class="form-group-label">Name</legend>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="contact-fname">First Name <span class="form-req">(required)</span></label>
+                  <input class="form-input" id="contact-fname" name="first_name" type="text" autocomplete="given-name" required />
+                </div>
+                <div class="form-field">
+                  <label for="contact-lname">Last Name</label>
+                  <input class="form-input" id="contact-lname" name="last_name" type="text" autocomplete="family-name" />
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-field">
+              <label for="contact-phone">Phone <span class="form-req">(required)</span></label>
+              <input class="form-input" id="contact-phone" name="phone" type="tel" autocomplete="tel" required />
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">Email <span class="form-req">(required)</span></label>
+              <input class="form-input" id="contact-email" name="email" type="email" autocomplete="email" required />
+            </div>
+
+            <div class="form-field">
+              <label for="contact-location">Project Location / Suburb</label>
+              <input class="form-input" id="contact-location" name="location" type="text" />
+            </div>
+
+            <fieldset class="form-fieldset">
+              <legend class="form-group-label form-group-label--caps">What services are you interested in?</legend>
+              <div class="checkbox-list">
+                <label class="checkbox-item">
+                  <input type="checkbox" name="services" value="Commercial Fit Out" />
+                  <span>Commercial Fit Out</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="services" value="Residential Renovation" />
+                  <span>Residential Renovation</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="services" value="Other" />
+                  <span>Other</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-field">
+              <label for="contact-details">Project Details <span class="form-req">(required)</span></label>
+              <textarea class="form-textarea" id="contact-details" name="project_details" required></textarea>
+            </div>
+
+            <div class="form-field">
+              <span class="form-group-label" style="margin-bottom: 2px;">File Upload</span>
+              <p class="upload-help">Please upload any photos and/or drawings of your project (max 5 files)</p>
+              <div class="upload-dropzone" data-dropzone>
+                <input type="file" name="attachment" multiple accept="image/*,.pdf,.dwg,.doc,.docx" aria-label="Upload project photos or drawings" />
+                <span class="upload-plus" aria-hidden="true">+</span>
+                <span class="upload-label-text">Add a File</span>
+              </div>
+              <ul class="upload-file-list" data-file-list></ul>
+            </div>
+
+            <div class="form-status" role="status" aria-live="polite" data-form-status></div>
+
+            <button class="btn btn--outline form-submit" type="submit">Submit</button>
+          </form>
+        </div>
+
+        <div class="contact-photo">
+          <img src="/assets/images/project-crown-fades.jpg" alt="Crown Fades Barber Shop interior fit-out by MTP Projects" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-logo">
+        <a href="/" aria-label="MTP Projects Home">
+          <img src="/assets/images/logo-black.png" alt="MTP Projects" width="144" height="55" loading="lazy" />
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h3>MTP Projects</h3>
+        <p>Commercial fit-outs and home renovations across Brisbane, the Gold Coast and the Sunshine Coast.</p>
+        <p>QBCC Builder Licence Number 15627355</p>
+        <p>&copy; 2026 MTP Projects. All rights reserved.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Get in touch</h3>
+        <a class="footer-link" href="mailto:contact@mtpprojects.com.au">contact@mtpprojects.com.au</a>
+
+        <h3>Follow Us</h3>
+        <a class="footer-link" href="https://www.facebook.com/mtp.projects/" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

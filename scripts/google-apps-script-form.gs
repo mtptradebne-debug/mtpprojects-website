@@ -1,24 +1,6 @@
-/**
- * MTP Projects — Optional Free Quote Form Backend (Google Apps Script)
- *
- * Saves up to 5 uploaded customer files (photos / PDF drawings) into a
- * dedicated "MTP Website Enquiries" folder in your Google Drive and sends a
- * clean email notification to contact@mtpprojects.com.au with Reply-To set to
- * the customer's email address.
- *
- * SETUP (2 minutes, 100% free):
- * 1. Go to https://script.google.com signed in as mtptradebne@gmail.com
- * 2. Click "New project", name it "MTP Website Quote Form"
- * 3. Paste this entire file into Code.gs and click Save
- * 4. Click Deploy -> New deployment -> Web app
- *    - Execute as: Me (mtptradebne@gmail.com)
- *    - Who has access: Anyone
- * 5. Authorize permissions, copy the Web App URL (ends with /exec)
- * 6. Paste that URL into GOOGLE_APPS_SCRIPT_URL in /assets/js/site.js and push!
- */
-
 const RECIPIENT_EMAIL = 'contact@mtpprojects.com.au';
-const DRIVE_FOLDER_NAME = 'MTP Website Enquiries';
+const PARENT_FOLDER_NAME = 'MTP TRADE';
+const ENQUIRIES_FOLDER_NAME = 'WEBSITE ENQUIRIES';
 
 function doPost(e) {
   try {
@@ -26,32 +8,40 @@ function doPost(e) {
     const fullName = [data.firstName, data.lastName].filter(Boolean).join(' ').trim() || 'Website Visitor';
     const timestamp = Utilities.formatDate(new Date(), 'Australia/Brisbane', 'dd/MM/yyyy HH:mm');
 
-    // Save uploaded files to Google Drive
     const savedLinks = [];
+    const emailAttachments = [];
+    let totalBytes = 0;
+    let clientFolderUrl = '';
+
     if (Array.isArray(data.files) && data.files.length > 0) {
-      const rootFolder = getOrCreateFolder_(DRIVE_FOLDER_NAME);
+      const enquiriesRoot = getOrCreateEnquiriesRoot_();
       const stamp = Utilities.formatDate(new Date(), 'Australia/Brisbane', 'yyyy-MM-dd_HHmm');
-      const subFolder = rootFolder.createFolder(stamp + ' - ' + fullName);
+      const subFolder = enquiriesRoot.createFolder(stamp + ' - ' + fullName);
+      clientFolderUrl = subFolder.getUrl();
 
       data.files.slice(0, 5).forEach(function (fileObj) {
         if (!fileObj || !fileObj.data) return;
         const bytes = Utilities.base64Decode(fileObj.data);
         const blob = Utilities.newBlob(bytes, fileObj.mimeType || 'application/octet-stream', fileObj.name || 'attachment');
         const created = subFolder.createFile(blob);
-        savedLinks.push(created.getName() + ': ' + created.getUrl());
+        savedLinks.push(created.getName() + ' (' + created.getUrl() + ')');
+        totalBytes += bytes.length;
+        if (totalBytes <= 20 * 1024 * 1024) {
+          emailAttachments.push(blob);
+        }
       });
     }
 
-    const subject = 'New Quote Enquiry — ' + fullName + (data.location ? ' (' + data.location + ')' : '');
+    const subject = 'New Website Quote Enquiry — ' + fullName + (data.location ? ' (' + data.location + ')' : '');
     const bodyLines = [
-      'New website quote enquiry received on ' + timestamp + ' (AEST)',
-      '------------------------------------------------------------',
+      'New website quote enquiry received on ' + timestamp + ' (Brisbane AEST)',
+      '============================================================',
       'Name: ' + fullName,
       'Phone: ' + (data.phone || 'Not provided'),
       'Email: ' + (data.email || 'Not provided'),
-      'Location / Suburb: ' + (data.location || 'Not provided'),
-      'Services: ' + (data.services || 'Not specified'),
-      'Submitted from page: ' + (data.page || '/'),
+      'Project Location / Suburb: ' + (data.location || 'Not provided'),
+      'Services Interested In: ' + (data.services || 'Not specified'),
+      'Submitted From Page: ' + (data.page || '/'),
       '',
       'Project Details:',
       data.details || '(none)',
@@ -59,18 +49,27 @@ function doPost(e) {
     ];
 
     if (savedLinks.length > 0) {
-      bodyLines.push('Uploaded Files (saved in Google Drive -> ' + DRIVE_FOLDER_NAME + '):');
+      bodyLines.push('Google Drive Folder: ' + clientFolderUrl);
+      bodyLines.push('Uploaded Files (' + savedLinks.length + '):');
       savedLinks.forEach(function (line) { bodyLines.push('- ' + line); });
     } else {
       bodyLines.push('Uploaded Files: None');
     }
 
-    MailApp.sendEmail({
+    const mailOpts = {
       to: RECIPIENT_EMAIL,
-      replyTo: data.email || RECIPIENT_EMAIL,
+      name: 'MTP Projects Website',
       subject: subject,
       body: bodyLines.join('\n')
-    });
+    };
+    if (data.email && String(data.email).indexOf('@') !== -1) {
+      mailOpts.replyTo = String(data.email).trim();
+    }
+    if (emailAttachments.length > 0) {
+      mailOpts.attachments = emailAttachments;
+    }
+
+    MailApp.sendEmail(mailOpts);
 
     return ContentService
       .createTextOutput(JSON.stringify({ ok: true }))
@@ -82,8 +81,15 @@ function doPost(e) {
   }
 }
 
-function getOrCreateFolder_(name) {
-  const existing = DriveApp.getFoldersByName(name);
-  if (existing.hasNext()) return existing.next();
-  return DriveApp.createFolder(name);
+function getOrCreateEnquiriesRoot_() {
+  const parents = DriveApp.getFoldersByName(PARENT_FOLDER_NAME);
+  if (parents.hasNext()) {
+    const parent = parents.next();
+    const existing = parent.getFoldersByName(ENQUIRIES_FOLDER_NAME);
+    if (existing.hasNext()) return existing.next();
+    return parent.createFolder(ENQUIRIES_FOLDER_NAME);
+  }
+  const rootExisting = DriveApp.getFoldersByName(ENQUIRIES_FOLDER_NAME);
+  if (rootExisting.hasNext()) return rootExisting.next();
+  return DriveApp.createFolder(ENQUIRIES_FOLDER_NAME);
 }

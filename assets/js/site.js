@@ -11,7 +11,7 @@
  *    Deploy /scripts/google-apps-script-form.gs as a Web App under your Google
  *    account and paste the Web App URL into GOOGLE_APPS_SCRIPT_URL below.
  */
-const GOOGLE_APPS_SCRIPT_URL = '';
+const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby9A4HN094Q3azTO_4nHiiVxhUkAJMmOncmCoeYvZqFcUeH_mmv0z9Xc_J9cYi7VLkb/exec';
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
@@ -303,8 +303,11 @@ function initQuoteForms() {
       try {
         const fd = new FormData(form);
         const services = fd.getAll('services');
+        const filesToUpload = selectedFiles.length
+          ? selectedFiles.slice(0, MAX_FILES)
+          : (fileInput && fileInput.files ? Array.from(fileInput.files).slice(0, MAX_FILES) : []);
         const filesPayload = await Promise.all(
-          selectedFiles.map(async (file) => ({
+          filesToUpload.map(async (file) => ({
             name: file.name,
             mimeType: file.type || 'application/octet-stream',
             data: await fileToBase64(file)
@@ -325,16 +328,29 @@ function initQuoteForms() {
 
         const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
 
-        if (!response.ok) throw new Error('Submission failed');
+        let resJson = null;
+        try {
+          resJson = await response.json();
+        } catch (_) {
+          resJson = null;
+        }
+
+        if (!response.ok || (resJson && resJson.ok === false)) {
+          throw new Error((resJson && resJson.error) || 'Submission failed');
+        }
 
         form.reset();
         selectedFiles = [];
         renderFileList();
-        showStatus('Thank you! Your enquiry has been sent to MTP Projects. We will be in touch soon.', 'success');
+        showStatus('Thank you! Your enquiry has been sent to MTP Projects. Redirecting…', 'success');
+        window.setTimeout(() => {
+          window.location.assign('/thank-you/');
+        }, 500);
       } catch (err) {
         showStatus('Sorry, something went wrong sending your enquiry. Please email contact@mtpprojects.com.au directly.', 'error');
       } finally {
